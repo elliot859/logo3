@@ -1,15 +1,53 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Minhas imagens</title>
-</head>
-<body style="background-color: #111; color: white; text-align: center; font-family: sans-serif;">
-  <h2>Imagens hospedadas</h2>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ImageLoader</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background-color: transparent; /* 🔹 fundo transparente */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
 
-  <img src="checkbox.png" alt="checkbox" width="100">
-  <img src="check.png" alt="check" width="100">
-  <img src="infinity.png" alt="infinity" width="100">
-  <img src="admslist.png" alt="admslist" width="200">
+    #checkbox {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      pointer-events: none; /* evita clique acidental */
+    }
+  </style>
+</head>
+<body>
+  <img id="infinity" src="" alt="imagem não encontrada">
+
+  <script>
+    // Função para ler parâmetros da URL (?image=)
+    function getParameterByName(name) {
+      name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+      var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
+          results = regex.exec(location.search);
+      return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
+    }
+
+    var imageName = getParameterByName('image');
+    var img = document.getElementById('infinity');
+
+    // Se tiver parâmetro ?image=, usa ele
+    if (imageName) {
+      img.src = 'src/' + imageName + '.png';
+    } 
+    // Se não tiver parâmetro, carrega a padrão
+    else {
+      img.src = 'src/infinity.png';
+    }
+  </script>
 </body>
 </html>
